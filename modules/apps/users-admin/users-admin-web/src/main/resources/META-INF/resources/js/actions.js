@@ -136,6 +136,26 @@ export const ACTIONS = {
 		});
 	},
 
+	openModal(itemData) {
+		openModal({
+			buttons: [
+				{
+					displayType: 'secondary',
+					label: Liferay.Language.get('cancel'),
+					type: 'cancel',
+				},
+				{
+					id: itemData.submitButtonId,
+					label: itemData.submitLabel,
+					type: 'submit',
+				},
+			],
+			size: 'md',
+			title: itemData.title,
+			url: itemData.url,
+		});
+	},
+
 	permissions(itemData) {
 		openModal({
 			title: Liferay.Language.get('permissions'),

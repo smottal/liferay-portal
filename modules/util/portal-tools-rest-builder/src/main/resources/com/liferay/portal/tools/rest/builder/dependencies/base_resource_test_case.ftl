@@ -152,6 +152,7 @@ import com.liferay.portal.test.rule.PermissionCheckerMethodTestRule;
 import com.liferay.portal.vulcan.accept.language.AcceptLanguage;
 import com.liferay.portal.vulcan.crud.VulcanCRUDItemDelegate;
 import com.liferay.portal.vulcan.crud.VulcanCRUDItemDelegateBuilder;
+import com.liferay.portal.vulcan.crud.VulcanCRUDItemDelegateBuilder.VulcanCRUDItemDelegateSafeCloseable;
 import com.liferay.portal.vulcan.crud.VulcanCRUDItemDelegateBuilderRegistry;
 import com.liferay.portal.vulcan.resource.EntityModelResource;
 
@@ -1338,7 +1339,12 @@ public abstract class Base${schemaName}ResourceTestCase {
 						</#list>
 					);
 
-					VulcanCRUDItemDelegate vulcanCRUDItemDelegate = _vulcanCRUDItemDelegateBuilderRegistry.builder(
+					<#if freeMarkerTool.isVersionCompatible(configYAML, 18)>
+						try (VulcanCRUDItemDelegateSafeCloseable<?> vulcanCRUDItemDelegateSafeCloseable = _vulcanCRUDItemDelegateBuilderRegistry.builder(
+					<#else>
+						VulcanCRUDItemDelegate vulcanCRUDItemDelegate = _vulcanCRUDItemDelegateBuilderRegistry.builder(
+					</#if>
+
 						testCompany,
 						"${schemaJavaType}"
 					).acceptLanguage(
@@ -1379,11 +1385,20 @@ public abstract class Base${schemaName}ResourceTestCase {
 						testVulcanCRUDItemDelegate_getUriInfo()
 					).user(
 						testVulcanCRUDItemDelegate_getUser()
-					).build();
+					<#if freeMarkerTool.isVersionCompatible(configYAML, 18)>
+						).buildWithSafeCloseable()) {
 
-					Object item = vulcanCRUDItemDelegate.getItem(post${schemaName}.${getIdMethodName}());
+							Object item = vulcanCRUDItemDelegateSafeCloseable.getItem(post${schemaName}.${getIdMethodName}());
 
-					assertEquals(get${schemaName}, ${schemaName}SerDes.toDTO(item.toString()));
+							assertEquals(get${schemaName}, ${schemaName}SerDes.toDTO(item.toString()));
+						}
+					<#else>
+						).build();
+
+						Object item = vulcanCRUDItemDelegate.getItem(post${schemaName}.${getIdMethodName}());
+
+						assertEquals(get${schemaName}, ${schemaName}SerDes.toDTO(item.toString()));
+					</#if>
 				}
 
 				protected HttpServletRequest testVulcanCRUDItemDelegate_getHttpServletRequest() {

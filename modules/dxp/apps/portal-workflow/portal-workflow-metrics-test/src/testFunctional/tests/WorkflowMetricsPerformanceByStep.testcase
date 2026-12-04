@@ -395,7 +395,7 @@ definition {
 		ApplicationsMenu.gotoPortlet(
 			category = "Flujo de trabajo",
 			panel = "Aplicaciones",
-			portlet = "Métricas");
+			portlet = "Métricas de flujo de trabajo");
 
 		Click(
 			key_workflowProcessName = "Aprobador único",
@@ -841,7 +841,9 @@ definition {
 
 		WorkflowMetrics.viewDateRangeErrorMessage(errorMessage = "The date cannot be earlier than 1970.");
 
-		Refresh();
+		WorkflowMetrics.goToWorkflowProcessMetrics(workflowProcessName = "Single Approver");
+
+		WorkflowMetrics.goToPerformanceTab();
 
 		WorkflowMetrics.selectDateRange(
 			completionVelocityDateRange = "Custom Range",

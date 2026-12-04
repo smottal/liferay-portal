@@ -1,0 +1,45 @@
+/**
+ * SPDX-FileCopyrightText: (c) 2026 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
+ */
+
+package com.liferay.cdn.configuration;
+
+import aQute.bnd.annotation.metatype.Meta;
+
+import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition;
+
+/**
+ * @author Gianmarco Brunialti Masera
+ */
+@ExtendedObjectClassDefinition(
+	category = "cdn", featureFlagKey = "LPD-107638",
+	scope = ExtendedObjectClassDefinition.Scope.COMPANY
+)
+@Meta.OCD(
+	id = "com.liferay.cdn.configuration.CDNConfiguration",
+	localization = "content/Language", name = "cdn-configuration-name"
+)
+public interface CDNConfiguration {
+
+	@Meta.AD(deflt = "false", name = "enabled", required = false)
+	public boolean enabled();
+
+	@Meta.AD(
+		description = "cdn-endpoint-help", name = "endpoint", required = false
+	)
+	public String endpoint();
+
+	@Meta.AD(
+		deflt = "fastly", description = "cdn-provider-key-help",
+		name = "provider-key", required = false
+	)
+	public String providerKey();
+
+	@Meta.AD(
+		description = "cdn-service-id-help", name = "service-id",
+		required = false
+	)
+	public String serviceId();
+
+}
